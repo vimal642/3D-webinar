@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn Your LinkedIn Into a Personal Brand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A66C2;
+            --primary-dark: #054399;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+            --border-light: #e5e5e5;
+            --bg-light: #f8f9fa;
+            --accent-blue: #0066ff;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: #ffffff;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .hero-left p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .trust-indicators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .trust-item::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .hero-right {
+            position: relative;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100px;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: #ddd;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -40px;
+            left: 20px;
+            border: 4px solid white;
+        }
+
+        .profile-info {
+            padding: 50px 20px 20px;
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-title {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        /* ============ STATS SECTION ============ */
+        .stats-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .stats-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-block {
+            text-align: center;
+        }
+
+        .stat-block-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-block-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .stat-block-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* ============ PROBLEMS SECTION ============ */
+        .problems-section {
+            background: var(--bg-light);
+            padding: 80px 20px;
+        }
+
+        .section-header {
+            max-width: 1280px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .section-header-eyebrow {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .problems-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .problem-card-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .problem-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        /* ============ PROCESS SECTION ============ */
+        .process-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .process-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .process-step {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .process-step-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .process-step h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .process-step p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        /* ============ TESTIMONIALS SECTION ============ */
+        .testimonials-section {
+            background: var(--bg-light);
+            padding: 80px 20px;
+        }
+
+        .testimonials-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            background: #ddd;
+            border-radius: 50%;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .testimonial-role {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        /* ============ CASE STUDIES SECTION ============ */
+        .case-studies-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .case-studies-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .case-study-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+
+        .case-study-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .case-study-avatar {
+            width: 48px;
+            height: 48px;
+            background: #ddd;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .case-study-name {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .case-study-role {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .case-study-body {
+            padding: 30px;
+        }
+
+        .case-study-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .case-study-problem {
+            margin-bottom: 20px;
+        }
+
+        .case-study-problem-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .case-study-problem-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        .case-study-outcome {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .case-study-outcome-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .case-study-outcome-quote {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-gray);
+            font-style: italic;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq-section {
+            background: var(--bg-light);
+            padding: 80px 20px;
+        }
+
+        .faq-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 60px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+
+        .faq-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .faq-header:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-body {
+            max-height: 500px;
+        }
+
+        .faq-content {
+            padding: 0 20px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        /* ============ FORM SECTION ============ */
+        .form-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .form-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .form-intro h2 {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .form-intro p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .audit-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .checklist-item::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .form-box {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .form-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .form-privacy {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 16px;
+        }
+
+        .form-privacy::before {
+            content: '🔒';
+            flex-shrink: 0;
+        }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            display: block;
+        }
+
+        /* ============ CTA CLOSING SECTION ============ */
+        .closing-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .closing-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .closing-content h2 {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .closing-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .btn-closing {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-closing:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-left h1 {
+                font-size: 36px;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .form-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .problems-grid,
+            .process-grid,
+            .testimonials-grid,
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .closing-content h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 16px;
+            }
+
+            .hero-left h1 {
+                font-size: 28px;
+            }
+
+            .hero-left p {
+                font-size: 16px;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 14px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .form-box {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-left">
+                <span class="hero-eyebrow">Personal Branding for Executives</span>
+                <h1>Turn Your LinkedIn Into a Personal Brand That Gets Noticed</h1>
+                <p>You bring the expertise. I'll turn it into content people actually want to read, remember, and engage with. From strategy and content scripting to consistent management, I help founders, creators, coaches, and professionals build a LinkedIn presence that attracts attention, authority, and opportunities.</p>
+                
+                <div class="hero-ctas">
+                    <button class="btn btn-primary" onclick="scrollToForm()">Schedule a Call</button>
+                    <a href="https://payments.cashfree.com/forms/getaudit" class="btn btn-secondary" target="_blank">Free ₹1 Audit →</a>
+                </div>
+
+                <div class="trust-indicators">
+                    <div class="trust-item">Trusted by 50+ Executives</div>
+                    <div class="trust-item">$10M+ ARR Generated for Clients</div>
+                    <div class="trust-item">100+ Case Studies</div>
+                    <div class="trust-item">7+ Years Industry Experience</div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="profile-card">
+                    <div class="profile-header"></div>
+                    <div class="profile-avatar"></div>
+                    <div class="profile-info">
+                        <div class="profile-name">Personal Brand Profile</div>
+                        <div class="profile-title">Turning Founder Knowledge into 7-Figure Personal Brands & Authority • Ex-Tech CMO</div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">1.2M</div>
+                                <div>Impressions/month</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">15K</div>
+                                <div>Engaged followers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS SECTION ========== -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-block">
+                <div class="stat-block-number">0 → 100K</div>
+                <div class="stat-block-label">Growth Rate</div>
+                <div class="stat-block-desc">Profile impressions in first 6 months</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-number">10M+</div>
+                <div class="stat-block-label">Collective Reach</div>
+                <div class="stat-block-desc">Combined audience of all clients</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-number">100+</div>
+                <div class="stat-block-label">Transformations</div>
+                <div class="stat-block-desc">Executives who became thought leaders</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block-number">50+</div>
+                <div class="stat-block-label">Active Partnerships</div>
+                <div class="stat-block-desc">Ongoing client engagements</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROBLEMS SECTION ========== -->
+    <section class="problems-section">
+        <div class="section-header">
+            <span class="section-header-eyebrow">Where Executives Get Stuck</span>
+            <h2>Your Problem Isn't That You Don't Have Enough To Say</h2>
+            <p>You just don't have a clear system for turning what you know into content people care about.</p>
+        </div>
+
+        <div class="problems-grid">
+            <div class="problem-card">
+                <div class="problem-card-tag">Problem 1</div>
+                <h3>"I Don't Know What To Post"</h3>
+                <p>You have deep operational expertise, but staring at a blank LinkedIn editor every Tuesday is paralyzing. You worry about sounding generic, arrogant, or irrelevant, so another week slips by in silence.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-card-tag">Problem 2</div>
+                <h3>"My Posts Don't Get Engagement"</h3>
+                <p>You spend 45 minutes crafting a thoughtful post, only for it to receive 7 likes from former coworkers. The algorithm ignores flat structure, hooks are buried, and prospective decision-makers never see it.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-card-tag">Problem 3</div>
+                <h3>"My Profile Doesn't Represent Me"</h3>
+                <p>Your profile lists chronological job titles and vague company responsibilities. It reads like a job seeker's CV instead of an executive asset that commands $50k+ advisory engagements or enterprise partnership trust.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-card-tag">Problem 4</div>
+                <h3>"I Don't Have Time"</h3>
+                <p>Between board meetings, revenue targets, and customer fires, drafting and formatting posts drops to the bottom of your weekly priority list. Consistency requires a seamless ghost-writing engine, not willpower.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS SECTION ========== -->
+    <section class="process-section">
+        <div class="section-header">
+            <span class="section-header-eyebrow">How It Works</span>
+            <h2>From Hidden Expert to Visible Authority in 90 Days</h2>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="process-step-number">Step 1</div>
+                <h3>Strategy</h3>
+                <p>We define your unique positioning, pinpoint your high-intent audience, architect your signature content pillars, and solidify your executive voice archetype.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="process-step-number">Step 2</div>
+                <h3>Scripting</h3>
+                <p>Your 5-minute voice notes, war stories, and customer breakthroughs get translated into viral, authoritative posts structured to retain high-intent executive readers.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="process-step-number">Step 3</div>
+                <h3>Publishing</h3>
+                <p>A surgical publishing schedule and automated distribution queue calibrated to your audience's active timezones so your presence never goes dark after week two.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="process-step-number">Step 4</div>
+                <h3>Management & Growth</h3>
+                <p>Inbound direct message triage support, targeted tier-one comment engagement, monthly performance retrospectives, and continuous algorithmic optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CASE STUDIES SECTION ========== -->
+    <section class="case-studies-section">
+        <div class="section-header">
+            <span class="section-header-eyebrow">Client Transformations</span>
+            <h2>Watch How We've Transformed 100+ Executive Profiles</h2>
+        </div>
+
+        <div class="case-studies-grid">
+            <div class="case-study-card">
+                <div class="case-study-header">
+                    <div class="case-study-avatar"></div>
+                    <div class="case-study-name">SaaS Founder</div>
+                    <div class="case-study-role">Series B Company</div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-label">Initial Problem</div>
+                    <div class="case-study-problem">
+                        <div class="case-study-problem-title">Challenge</div>
+                        <div class="case-study-problem-desc">Struggling with organic distribution and relied strictly on expensive outbound SDR teams.</div>
+                    </div>
+                    <div class="case-study-outcome">
+                        <div class="case-study-outcome-title">The Outcome</div>
+                        <div class="case-study-outcome-quote">"Positioned as the go-to thought leader in B2B AI; closed $240k in ARR purely from inbound LinkedIn DMs within 90 days."</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-study-card">
+                <div class="case-study-header">
+                    <div class="case-study-avatar"></div>
+                    <div class="case-study-name">VP of Engineering</div>
+                    <div class="case-study-role">Fortune 500</div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-label">Initial Problem</div>
+                    <div class="case-study-problem">
+                        <div class="case-study-problem-title">Challenge</div>
+                        <div class="case-study-problem-desc">Inconsistent posting cadence, erratic topics, and less than 15 likes per publication.</div>
+                    </div>
+                    <div class="case-study-outcome">
+                        <div class="case-study-outcome-title">The Outcome</div>
+                        <div class="case-study-outcome-quote">"Built 4 signature weekly frameworks; generated 18 booked C-suite discovery calls in under 60 days without cold outreach."</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-study-card">
+                <div class="case-study-header">
+                    <div class="case-study-avatar"></div>
+                    <div class="case-study-name">Infrastructure Architect</div>
+                    <div class="case-study-role">Payments Platform</div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-label">Initial Problem</div>
+                    <div class="case-study-problem">
+                        <div class="case-study-problem-title">Challenge</div>
+                        <div class="case-study-problem-desc">Invisible public presence despite leading nine-figure payment infra architectures.</div>
+                    </div>
+                    <div class="case-study-outcome">
+                        <div class="case-study-outcome-title">The Outcome</div>
+                        <div class="case-study-outcome-quote">"Packaged operational war stories into tier-one industry teardowns; secured 3 board advisory seats and 2 global keynote invites."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS SECTION ========== -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <span class="section-header-eyebrow">Client Reviews</span>
+            <h2>What Our Clients Are Saying</h2>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="testimonial-text">"Elena captured my voice in the very first interview call. Before working together, I struggled to sound like anything other than an awkward corporate newsletter. Now my posts feel authentic, authoritative, and routinely produce qualified LP inquiries."</div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar"></div>
+                    <div>
+                        <div class="testimonial-name">Founder & CEO</div>
+                        <div class="testimonial-role">Series A SaaS</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="testimonial-text">"The ₹1 audit alone gave me more tactical clarity than a $10,000 PR agency retainer did last quarter. Moving to Elena's full management plan allowed me to focus purely on leading my company while my presence grew 500%."</div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar"></div>
+                    <div>
+                        <div class="testimonial-name">VP of Marketing</div>
+                        <div class="testimonial-role">B2B Platform</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="testimonial-text">"Elena has an uncanny gift for stripping away jargon and highlighting the core intellectual insight. Working with her turned my LinkedIn from an inactive profile into the primary engine of my consulting firm."</div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar"></div>
+                    <div>
+                        <div class="testimonial-name">Management Consultant</div>
+                        <div class="testimonial-role">Advisory Group</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ SECTION ========== -->
+    <section class="faq-section">
+        <div class="section-header">
+            <span class="section-header-eyebrow">Common Questions</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about getting started.</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>What's included in the ₹1 audit?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">The ₹1 audit includes a comprehensive LinkedIn profile analysis, identification of positioning gaps, competitive landscape review, and a written action plan with specific recommendations to improve your profile's impact and reach.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>How long does it take to see results?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">Most clients see noticeable improvements within 30 days of starting the full program. Significant growth (10x+ engagement, consistent inbound inquiries) typically happens within 90 days. The first 2 weeks focus on strategy and positioning.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Do I need to have a huge following to start?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">No. We work with everyone from 1K to 500K followers. The size of your current audience doesn't matter—what matters is positioning, consistency, and having a clear message. We'll build from wherever you are.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>What if I'm not a "content person"?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">That's actually ideal. We handle the writing, formatting, publishing, and strategy. You just share your expertise via 5-minute voice notes. We turn your knowledge into viral, professional content without you having to spend hours writing.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>How much time will I need to commit?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">Minimal. Just 30-45 minutes per month for a quick voice note or feedback call. We handle everything else—scripting, posting, engagement, DM management. Your only job is to show up authentically when needed.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Can you help with multiple platforms?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">Our primary focus is LinkedIn, where executives build real authority and business. We can repurpose content to Twitter/X and other platforms, but LinkedIn is where the real value and inbound opportunities happen.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>What's your cancellation policy?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">Month-to-month contracts with 30 days notice to cancel. No long-term lock-in. We're confident in our results, but if you're not seeing value, we part ways professionally. Most clients stay for 6+ months.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>How do you measure success?</span>
+                        <div class="faq-toggle">▼</div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">We track: profile views, engagement rate, follower growth, inbound DMs from decision-makers, quality of inquiries, and actual business/partnership opportunities generated. Monthly reports show exactly what's working.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FORM SECTION ========== -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <div class="form-intro">
+                <span class="section-header-eyebrow">Quick Assessment</span>
+                <h2>Not Sure What's Holding Your LinkedIn Back?</h2>
+                <p>Your LinkedIn profile might be getting ignored for reasons you're not even aware of. Your positioning may be unclear. Your content may not be reaching decision-makers. In this ₹1 LinkedIn Audit, we'll dissect your current presence and give you a surgical breakdown of your biggest growth opportunities.</p>
+                
+                <div class="audit-checklist">
+                    <div class="checklist-item">Clear brand archetype assessment</div>
+                    <div class="checklist-item">3 converting content pillars identified</div>
+                    <div class="checklist-item">Predictable 5-figure reach strategy</div>
+                    <div class="checklist-item">High-status profile architecture recommendations</div>
+                    <div class="checklist-item">High-ticket inbound DM strategy</div>
+                    <div class="checklist-item">Your unfair competitive advantage</div>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <h3 style="margin-bottom: 24px; font-size: 20px;">Get Your ₹1 Audit</h3>
+                
+                <form id="auditForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Elena Rostova">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Business Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="elena@company.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                    </div>
+
+                    <button type="submit" class="form-submit" id="submitBtn">Proceed to Payment (₹1)</button>
+                    
+                    <div class="message" id="message"></div>
+                </form>
+
+                <div class="form-privacy">
+                    We respect your privacy. Your data is secure and encrypted.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CLOSING SECTION ========== -->
+    <section class="closing-section">
+        <div class="closing-content">
+            <h2>Your Executive Presence Starts Today</h2>
+            <p>The market rewards visibility. Start with the ₹1 audit and get a clear roadmap to becoming a recognized thought leader in your space.</p>
+            <a href="https://payments.cashfree.com/forms/getaudit" class="btn-closing" target="_blank">Get Your ₹1 Audit Now →</a>
+        </div>
+    </section>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYcT4YBnJ3wmUe2q-TobfQ7arPk0qCWfDaitvfRemCrEeemNhE3TwEgvoYZaq-0etpgA/exec';
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-header').forEach(header => {
+            header.addEventListener('click', function() {
+                this.closest('.faq-item').classList.toggle('active');
+            });
+        });
+
+        // Scroll to form
+        function scrollToForm() {
+            document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('message');
+
+            if (!name || !email || !phone) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+
+            // Build URL with query parameters
+            const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+            // CRITICAL FETCH RULES - FOLLOW EXACTLY
+            fetch(url, { 
+                method: "GET", 
+                mode: "no-cors" 
+            })
+            .then(() => {
+                // Save data to localStorage as backup
+                localStorage.setItem('auditSubmitted', JSON.stringify({ name, email, phone, timestamp: new Date() }));
+                
+                showMessage('✓ Form submitted successfully! Redirecting to payment...', 'success');
+                
+                // Redirect to payment URL after 1 second
+                setTimeout(() => {
+                    window.location.href = 'https://payments.cashfree.com/forms/getaudit';
+                }, 1000);
+            })
+            .catch(() => {
+                // Even on error, save and redirect (no-cors mode doesn't give us error info)
+                localStorage.setItem('auditSubmitted', JSON.stringify({ name, email, phone, timestamp: new Date() }));
+                
+                showMessage('✓ Form submitted! Redirecting to payment...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'https://payments.cashfree.com/forms/getaudit';
+                }, 1000);
+            });
+        }
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = 'message ' + type;
+            
+            if (type === 'error') {
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').textContent = 'Proceed to Payment (₹1)';
+            }
+        }
+    </script>
+
+</body>
+</html>
